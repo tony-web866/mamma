@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festa della Mamma 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8607a;
+    --rose-light: #f5c6d2;
+    --rose-pale: #fdf0f3;
+    --gold: #c9a84c;
+    --gold-light: #f5e8c0;
+    --cream: #faf6ef;
+    --ink: #2c1a1a;
+    --ink-mid: #5c3a3a;
+    --sage: #7a9e7e;
+    --sage-light: #daeeda;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── MOBILE SAFE AREA ─── */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    body { padding-top: env(safe-area-inset-top); }
+    #footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+  }
+
+  /* ─── STELLE / COSTELLAZIONE HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100svh;
+    background: #0d0812;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #starfield {
+    position: absolute; inset: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  #constellation {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    padding: 1.5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(0.9rem, 4vw, 1.4rem);
+    color: var(--rose-light);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 16vw, 7rem);
+    font-weight: 700;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 30%, var(--rose-light) 70%, var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    color: rgba(255,255,255,0.7);
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .star-labels {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  .star-word {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    color: rgba(255,255,255,0.55);
+    white-space: nowrap;
+    opacity: 0;
+    animation: fadeIn 1.5s var(--delay, 2s) forwards;
+  }
+  .star-word::before {
+    content: '✦';
+    color: var(--rose-light);
+    margin-right: 5px;
+    font-size: 0.75em;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: max(2rem, env(safe-area-inset-bottom, 2rem));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; color: rgba(255,255,255,0.4);
+    font-size: clamp(0.65rem, 2.5vw, 0.75rem); letter-spacing: 0.15em;
+    font-family: 'Cormorant Garamond', serif;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-cue svg { width: 22px; height: 22px; }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ─── LETTERA ─── */
+  #lettera {
+    background: var(--cream);
+    padding: 4rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carta {
+    max-width: 680px;
+    width: 100%;
+    background: #fffdf8;
+    border: 1px solid #e8dfc8;
+    border-radius: 2px;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem);
+    position: relative;
+    box-shadow: 4px 4px 30px rgba(0,0,0,0.07), 12px 12px 60px rgba(0,0,0,0.04);
+  }
+
+  .carta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(transparent, transparent 31px, #e8dfc8 31px, #e8dfc8 32px);
+    background-position: 0 48px;
+    opacity: 0.4;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  .carta-data {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    text-align: right;
+    margin-bottom: 2rem;
+    opacity: 0.7;
+  }
+
+  .carta-intestazione {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: 1.8rem;
+  }
+
+  .carta-testo {
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    line-height: 1.9;
+    color: var(--ink);
+    position: relative;
+    z-index: 1;
+  }
+
+  .carta-testo p { margin-bottom: 1.4rem; }
+
+  #typed-cursor {
+    display: inline-block;
+    width: 2px; height: 1.1em;
+    background: var(--rose);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--rose);
+    text-align: right;
+    margin-top: 2.5rem;
+    opacity: 0;
+    transition: opacity 1.5s;
+  }
+  .firma.visible { opacity: 1; }
+
+  .margherita-deco {
+    position: absolute;
+    top: -18px; right: 32px;
+    font-size: 2.2rem;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  /* ─── GIARDINO ─── */
+  #giardino {
+    background: linear-gradient(180deg, #daeeda 0%, #f0faf0 60%, #fdfaf5 100%);
+    padding: 3.5rem 1rem 4rem;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 4vw, 1.1rem);
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 7vw, 2.8rem);
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+
+  .section-desc {
+    font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+    color: var(--ink-mid);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  #garden-svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 700px;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .flower-group { cursor: pointer; }
+
+  .flower-petal {
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    transform-origin: center;
+  }
+
+  .flower-group:hover .flower-petal,
+  .flower-group.bloomed .flower-petal {
+    transform: scale(1.18);
+  }
+
+  .flower-group.bloomed .petal-shape { fill-opacity: 1 !important; }
+
+  .garden-hint {
+    margin-top: 1.2rem;
+    font-size: clamp(0.82rem, 3.5vw, 0.9rem);
+    color: var(--sage);
+    font-style: italic;
+    padding: 0 1rem;
+  }
+
+  /* ─── POLAROID ─── */
+  #polaroid {
+    background: var(--cream);
+    padding: 4rem 1rem;
+    overflow: hidden;
+  }
+
+  .polaroid-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    justify-content: center;
+    max-width: 920px;
+    margin: 2.5rem auto 0;
+  }
+
+  .polaroid-card {
+    background: #fffdf7;
+    padding: 12px 12px 44px;
+    box-shadow: 3px 3px 16px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.07);
+    transform: rotate(var(--rot, -2deg));
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+    cursor: pointer;
+    width: clamp(130px, 38vw, 200px);
+    flex-shrink: 0;
+  }
+
+  .polaroid-card:hover {
+    transform: rotate(0deg) scale(1.07) translateY(-6px);
+    box-shadow: 6px 12px 40px rgba(0,0,0,0.2);
+    z-index: 10;
+  }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    background: var(--bg, #f8eef1);
+    border-radius: 1px;
+  }
+
+  .polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(0.75rem, 3vw, 1rem);
+    color: var(--ink-mid);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.3;
+    padding: 0 4px;
+  }
+
+  /* ─── RICETTA ─── */
+  #ricetta {
+    background: #1a0e0e;
+    padding: 4rem 1rem;
+    color: #f5e8c0;
+  }
+
+  .ricetta-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    border: 1px solid #c9a84c44;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem);
+    position: relative;
+  }
+
+  .ricetta-inner::before, .ricetta-inner::after {
+    content: '';
+    position: absolute;
+    border: 1px solid #c9a84c33;
+  }
+  .ricetta-inner::before { inset: 6px; }
+  .ricetta-inner::after { inset: 12px; }
+
+  .ricetta-ornament {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .ricetta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    text-align: center;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .ricetta-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    text-align: center;
+    color: rgba(245,232,192,0.55);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ricetta-divider {
+    border: none;
+    border-top: 1px solid #c9a84c44;
+    margin: 2rem 0;
+  }
+
+  .ricetta-section-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .ingrediente {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-bottom: 0.7rem;
+    font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+    color: rgba(245,232,192,0.85);
+    padding-left: 0.5rem;
+  }
+
+  .ingrediente::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  .ingrediente strong {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .preparazione-step {
+    font-size: clamp(0.88rem, 3.5vw, 1rem);
+    line-height: 1.9;
+    color: rgba(245,232,192,0.75);
+    margin-bottom: 1rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid #c9a84c33;
+  }
+
+  .preparazione-step em { color: var(--gold-light); font-style: normal; }
+
+  .ricetta-nota {
+    font-style: italic;
+    text-align: center;
+    color: rgba(245,232,192,0.45);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  #footer {
+    background: var(--cream);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    border-top: 1px solid var(--rose-light);
+  }
+
+  .footer-cuore {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--ink-mid);
+    margin-bottom: 1rem;
+  }
+
+  .footer-firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--rose);
+  }
+
+  /* ─── UTILITY ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* touch devices: no hover rotation reset on polaroid */
+  @media (hover: none) {
+    .polaroid-card:active {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 4px 8px 30px rgba(0,0,0,0.18);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-eyebrow { font-size: 0.9rem; }
+    .ricetta-inner::before { inset: 4px; }
+    .ricetta-inner::after { inset: 8px; }
+    .star-word { display: none; }
+    .polaroid-card { width: calc(44vw - 0.6rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     1. HERO — COSTELLAZIONE
+═══════════════════════════════════════════════ -->
+<section id="hero">
+  <div id="starfield"></div>
+
+  <svg id="constellation" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="star-labels" id="star-labels"></div>
+
+  <div class="hero-text">
+    <p class="hero-eyebrow">10 Maggio 2026 · Festa della Mamma</p>
+    <h1 class="hero-title">Per Te,<br>Mamma</h1>
+    <p class="hero-subtitle">Ogni stella porta il tuo nome</p>
+  </div>
+
+  <div class="scroll-cue">
+    <span>SCORRI</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     2. LETTERA ANIMATA
+═══════════════════════════════════════════════ -->
+<section id="lettera">
+  <div class="carta reveal">
+    <div class="margherita-deco">🌸</div>
+    <div class="carta-data">10 maggio 2026</div>
+    <div class="carta-intestazione">Cara Mamma,</div>
+    <div class="carta-testo">
+      <p id="typed-text"></p>
+      <span id="typed-cursor"></span>
+    </div>
+    <div class="firma" id="firma">Con tutto il mio amore ♡</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     3. GIARDINO INTERATTIVO
+═══════════════════════════════════════════════ -->
+<section id="giardino" class="reveal">
+  <p class="section-eyebrow">Il tuo giardino</p>
+  <h2 class="section-title">Un mazzo solo per te</h2>
+  <p class="section-desc">Tocca ogni fiore per farlo sbocciare</p>
+
+  <svg id="garden-svg" viewBox="0 0 700 320">
+    <!-- Ground -->
+    <ellipse cx="350" cy="300" rx="330" ry="28" fill="#7a9e7e" fill-opacity="0.25"/>
+    <rect x="20" y="295" width="660" height="30" rx="15" fill="#7a9e7e" fill-opacity="0.18"/>
+  </svg>
+
+  <p class="garden-hint">🌱 Tocca ogni fiore per farlo sbocciare</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     4. POLAROID MEMORIES
+═══════════════════════════════════════════════ -->
+<section id="polaroid">
+  <div class="reveal" style="text-align:center">
+    <p class="section-eyebrow">L'album dei ricordi</p>
+    <h2 class="section-title">I nostri momenti</h2>
+    <p class="section-desc" style="color:var(--ink-mid)">Ogni foto è un pezzo di noi</p>
+  </div>
+
+  <div class="polaroid-grid reveal">
+    <div class="polaroid-card" style="--rot:-3deg">
+      <div class="polaroid-img" style="--bg:#fdf0e8">☕</div>
+      <div class="polaroid-caption">Le nostre colazioni<br>del mattino</div>
+    </div>
+    <div class="polaroid-card" style="--rot:2deg">
+      <div class="polaroid-img" style="--bg:#eef5f0">🌿</div>
+      <div class="polaroid-caption">Le passeggiate<br>in campagna</div>
+    </div>
+    <div class="polaroid-card" style="--rot:-1.5deg">
+      <div class="polaroid-img" style="--bg:#fdf0f3">🎂</div>
+      <div class="polaroid-caption">Le torte fatte<br>insieme</div>
+    </div>
+    <div class="polaroid-card" style="--rot:3.5deg">
+      <div class="polaroid-img" style="--bg:#f0f4fd">📖</div>
+      <div class="polaroid-caption">Le storie della<br>buonanotte</div>
+    </div>
+    <div class="polaroid-card" style="--rot:-2.5deg">
+      <div class="polaroid-img" style="--bg:#fdf9ee">🌅</div>
+      <div class="polaroid-caption">I tramonti<br>sul balcone</div>
+    </div>
+    <div class="polaroid-card" style="--rot:1deg">
+      <div class="polaroid-img" style="--bg:#f5f0fd">🌸</div>
+      <div class="polaroid-caption">Le primavere<br>con te</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     5. RICETTA DELL'AMORE
+═══════════════════════════════════════════════ -->
+<section id="ricetta">
+  <div class="ricetta-inner reveal">
+    <div class="ricetta-ornament">✦ ✦ ✦</div>
+    <h2 class="ricetta-title">Ricetta della<br>Mamma Perfetta</h2>
+    <p class="ricetta-subtitle">Tradizione di famiglia · Preparazione: una vita intera</p>
+
+    <hr class="ricetta-divider">
+
+    <div class="ricetta-section-label">Ingredienti</div>
+
+    <div class="ingrediente"><strong>Pazienza infinita</strong>, a volontà</div>
+    <div class="ingrediente"><strong>Amore incondizionato</strong>, quanto basta (è sempre troppo poco)</div>
+    <div class="ingrediente"><strong>Un sorriso caldo</strong>, anche nei giorni di pioggia</div>
+    <div class="ingrediente"><strong>Mani capaci</strong> di accarezzare e costruire</div>
+    <div class="ingrediente"><strong>Forza silenziosa</strong>, quanto basta</div>
+    <div class="ingrediente"><strong>Coraggio</strong>, in abbondanza</div>
+    <div class="ingrediente"><strong>Memoria di ogni piccola gioia</strong>, conservata con cura</div>
+
+    <hr class="ricetta-divider">
+
+    <div class="ricetta-section-label">Preparazione</div>
+
+    <div class="preparazione-step">
+      <em>Prima del mattino:</em> svegliarsi prima di tutti, preparare il calore del giorno, distribuirlo in silenzio.
+    </div>
+    <div class="preparazione-step">
+      <em>Durante il giorno:</em> mescolare la pazienza con la fermezza, lasciar lievitare la fiducia, non smettere mai di credere.
+    </div>
+    <div class="preparazione-step">
+      <em>La sera:</em> raccogliere i pezzi sparsi, ricomporli con dolcezza, coprirli con cura prima di spegnere la luce.
+    </div>
+    <div class="preparazione-step">
+      <em>Per tutta la vita:</em> servire caldo, sempre, anche quando si è stanchi. Questo è il segreto.
+    </div>
+
+    <p class="ricetta-nota">★ Questa ricetta non si trova in nessun libro. Si impara guardandoti.</p>
+
+    <div class="ricetta-ornament" style="margin-top:2rem">✦ ✦ ✦</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer id="footer">
+  <p class="footer-cuore">Buona Festa della Mamma 🌸</p>
+  <p class="footer-firma">Ti voglio bene</p>
+</footer>
+
+<script>
+// ─── STARFIELD ───
+const starfield = document.getElementById('starfield');
+const words = ['forte','dolce','infinita','paziente','coraggiosa','unica','speciale','luminosa','amorevole','instancabile','saggia','tenera','meravigliosa','preziosa'];
+
+for(let i = 0; i < 160; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*5}s;opacity:${0.2+Math.random()*0.8};width:${Math.random()<0.2?3:1.5}px;height:${Math.random()<0.2?3:1.5}px`;
+  starfield.appendChild(s);
+}
+
+// ─── CONSTELLATION (cuore di stelle) ───
+const svg = document.getElementById('constellation');
+const heartPoints = [];
+const N = 24;
+const isMobile = window.innerWidth < 600;
+const cx = isMobile ? window.innerWidth * 0.5 : 500;
+const cy = isMobile ? window.innerHeight * 0.42 : 350;
+const scale = isMobile ? 9 : 14;
+for(let i = 0; i < N; i++) {
+  const t = (i / N) * 2 * Math.PI;
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+  heartPoints.push({ x: cx + x * scale, y: cy + y * (scale * 0.72) });
+}
+
+// lines
+for(let i = 0; i < heartPoints.length; i++) {
+  const j = (i + 1) % heartPoints.length;
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  Object.assign(line, {});
+  line.setAttribute('x1', heartPoints[i].x);
+  line.setAttribute('y1', heartPoints[i].y);
+  line.setAttribute('x2', heartPoints[j].x);
+  line.setAttribute('y2', heartPoints[j].y);
+  line.setAttribute('stroke', 'rgba(200,96,122,0.25)');
+  line.setAttribute('stroke-width', '0.8');
+  svg.appendChild(line);
+}
+
+// star dots + word labels
+const labelsContainer = document.getElementById('star-labels');
+heartPoints.forEach((p, i) => {
+  const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y);
+  circle.setAttribute('r', i % 4 === 0 ? 3.5 : 2);
+  circle.setAttribute('fill', i % 4 === 0 ? '#f5c6d2' : 'rgba(255,255,255,0.6)');
+  circle.setAttribute('filter', i % 4 === 0 ? 'url(#glow)' : '');
+  svg.appendChild(circle);
+
+  if(i % 3 === 0) {
+    const word = document.createElement('div');
+    word.className = 'star-word';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const px = (p.x / vw) * 100;
+    const py = (p.y / vh) * 100;
+    word.style.cssText = `left:${Math.min(px, 72)}%;top:${Math.max(5,Math.min(py,88))}%;--delay:${1.5 + i*0.12}s`;
+    word.textContent = words[i % words.length];
+    labelsContainer.appendChild(word);
+  }
+});
+
+// ─── LETTERA TYPEWRITER ───
+const fullText = `Ci sono cose che le parole non riescono a dire. Eppure ogni anno ci riproviamo, perché tu meriti di sentirlo ancora.\n\nMeriti di sapere che il mondo è più bello perché ci sei tu. Che ogni cosa bella che ho imparato, l'ho imparata guardandoti. Che la tua voce è ancora la cosa più rassicurante che conosco.\n\nGrazie per ogni sacrificio che non hai mai chiamato tale. Per ogni preoccupazione che hai portato da sola. Per ogni volta che hai creduto in me prima che ci credessi io.`;
+
+let charIdx = 0;
+let typedEl = document.getElementById('typed-text');
+let firmaEl = document.getElementById('firma');
+let isTyping = false;
+
+function typeNext() {
+  if(!isTyping) return;
+  if(charIdx < fullText.length) {
+    const ch = fullText[charIdx++];
+    if(ch === '\n') {
+      typedEl.innerHTML += '<br><br>';
+    } else {
+      typedEl.innerHTML += ch;
+    }
+    const delay = /[.,!?]/.test(ch) ? 80 + Math.random()*120 : 18 + Math.random()*30;
+    setTimeout(typeNext, delay);
+  } else {
+    document.getElementById('typed-cursor').style.display = 'none';
+    firmaEl.classList.add('visible');
+  }
+}
+
+// ─── GIARDINO SVG ───
+const gardenSVG = document.getElementById('garden-svg');
+
+const flowers = [
+  { x: 100, y: 240, petals: 6, pColor: '#f5a0c0', cColor: '#f9d55a', stemColor: '#5d9c5d', h: 80, scale: 1 },
+  { x: 200, y: 220, petals: 8, pColor: '#c77ddd', cColor: '#fffde7', stemColor: '#4a8c5c', h: 100, scale: 1.1 },
+  { x: 300, y: 200, petals: 5, pColor: '#ff8c69', cColor: '#ffd700', stemColor: '#5c9c4a', h: 115, scale: 1.25 },
+  { x: 400, y: 195, petals: 8, pColor: '#ff9ecd', cColor: '#fff8b0', stemColor: '#569c56', h: 120, scale: 1.3 },
+  { x: 500, y: 210, petals: 6, pColor: '#ffb347', cColor: '#fff176', stemColor: '#4e8c4e', h: 105, scale: 1.15 },
+  { x: 600, y: 230, petals: 5, pColor: '#8fb8f5', cColor: '#fafafa', stemColor: '#5a9a5a', h: 85, scale: 1.05 },
+];
+
+flowers.forEach((f, fi) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.classList.add('flower-group');
+  g.setAttribute('data-index', fi);
+
+  // stem
+  const stem = document.createElementNS('http://www.w3.org/2000/svg','line');
+  stem.setAttribute('x1', f.x); stem.setAttribute('y1', f.y);
+  stem.setAttribute('x2', f.x); stem.setAttribute('y2', f.y + f.h);
+  stem.setAttribute('stroke', f.stemColor); stem.setAttribute('stroke-width', '3');
+  stem.setAttribute('stroke-linecap', 'round');
+  g.appendChild(stem);
+
+  // leaf
+  const leaf = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  leaf.setAttribute('cx', f.x + 14); leaf.setAttribute('cy', f.y + f.h * 0.5);
+  leaf.setAttribute('rx', '13'); leaf.setAttribute('ry', '7');
+  leaf.setAttribute('fill', f.stemColor); leaf.setAttribute('fill-opacity', '0.8');
+  leaf.setAttribute('transform', `rotate(-30,${f.x + 14},${f.y + f.h * 0.5})`);
+  g.appendChild(leaf);
+
+  // petals
+  const petalGroup = document.createElementNS('http://www.w3.org/2000/svg','g');
+  petalGroup.classList.add('flower-petal');
+  petalGroup.setAttribute('transform-origin', `${f.x} ${f.y}`);
+
+  for(let i = 0; i < f.petals; i++) {
+    const angle = (360 / f.petals) * i;
+    const petal = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    const pr = 16 * f.scale, dist = 14 * f.scale;
+    petal.classList.add('petal-shape');
+    petal.setAttribute('cx', f.x);
+    petal.setAttribute('cy', f.y - dist);
+    petal.setAttribute('rx', pr * 0.55);
+    petal.setAttribute('ry', pr);
+    petal.setAttribute('fill', f.pColor);
+    petal.setAttribute('fill-opacity', '0.82');
+    petal.setAttribute('transform', `rotate(${angle},${f.x},${f.y})`);
+    petalGroup.appendChild(petal);
+  }
+  g.appendChild(petalGroup);
+
+  // center
+  const center = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  center.setAttribute('cx', f.x); center.setAttribute('cy', f.y);
+  center.setAttribute('r', 10 * f.scale);
+  center.setAttribute('fill', f.cColor);
+  center.setAttribute('stroke', 'rgba(0,0,0,0.1)'); center.setAttribute('stroke-width','0.5');
+  g.appendChild(center);
+
+  g.addEventListener('click', () => {
+    g.classList.toggle('bloomed');
+  });
+
+  gardenSVG.insertBefore(g, gardenSVG.querySelector('ellipse').nextSibling);
+});
+
+// "Bloom all" on double click garden
+gardenSVG.addEventListener('dblclick', () => {
+  document.querySelectorAll('.flower-group').forEach(g => g.classList.add('bloomed'));
+});
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('in');
+      if(e.target.closest('#lettera') && !isTyping) {
+        isTyping = true;
+        setTimeout(typeNext, 400);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
